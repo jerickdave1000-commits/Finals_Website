@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- CHANGE THIS: Website title -->
+    <title>Student Performance Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-matrix@2.0.1/dist/chartjs-chart-matrix.min.js"></script>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- COSALUS TOP NAVIGATION -->
+    <header class="cosalus-header">
+
+        <div class="brand">
+            <div class="brand-icon">C</div>
+
+            <div>
+                <h1>COSALUS</h1>
+                <p>STUDENT ANALYTICS PORTAL</p>
+            </div>
+        </div>
+
+      <nav class="top-navigation">
+
+    <a href="#overview" class="nav-link active">
+        Overview
+    </a>
+
+    <a href="#charts" class="nav-link">
+        Analytics
+    </a>
+
+    <a href="#students" class="nav-link">
+        Student Records
+    </a>
+
+    <a href="#analysis" class="nav-link">
+        Data Analysis
+    </a>
+
+    </nav>
+
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- WELCOME SECTION -->
+<section class="welcome-section">
+
+    <div class="welcome-content">
+        <p class="welcome-label">WELCOME TO OUR WEBSITE</p>
+
+        <h1>Understanding Student Performance Through Data</h1>
+
+        <p>
+            Explore academic performance, study habits, attendance,
+            and other factors through interactive data visualization
+            and statistical analysis.
+        </p>
+
+    </div>
+
+</section>
+
+        <!-- OVERVIEW -->
+        <section id="overview">
+
+            <!-- CHANGE THIS: Dashboard heading -->
+            <h1>Student Performance Overview</h1>
+
+            <p class="subtitle">
+                University Student Performance and Habits Analysis
+            </p>
+
+            <div class="cards">
+
+                <div class="card">
+                    <h3>Total Students</h3>
+                    <p>{{ summary.total_students }}</p>
+                </div>
+
+                <div class="card">
+                    <h3>Average CGPA</h3>
+                    <p>{{ summary.average_cgpa }}</p>
+                </div>
+
+                <div class="card">
+                    <h3>Average Attendance</h3>
+                    <p>{{ summary.average_attendance }}%</p>
+                </div>
+
+                <div class="card">
+                    <h3>Study Hours Per Day</h3>
+                    <p>{{ summary.average_study_hours }}</p>
+                </div>
+
+                <div class="card">
+                    <h3>Average Sleep Hours</h3>
+                    <p>{{ summary.average_sleep }}</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CHARTS -->
+        <section id="charts">
+
+            <h2>Performance Analytics</h2>
+
+            <div class="chart-grid">
+
+                <div class="chart-card">
+                    <h3>Average CGPA by Major</h3>
+                    <canvas id="majorChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Students by Major</h3>
+                    <canvas id="countChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Study Hours vs Final CGPA</h3>
+                    <canvas id="scatterChart"></canvas>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- STUDENT TABLE -->
+        <section id="students">
+
+            <h2>Student Dataset Preview</h2>
+        <form method="GET" class="record-toggle">
+          <label for="recordDisplay">Display records:</label>
+
+         <select name="show" id="recordDisplay">
+          <option value="30" {% if not show_all %}selected{% endif %}>
+             First 30 Students
+        </option>
+
+        <option value="all" {% if show_all %}selected{% endif %}>
+            All Students
+        </option>
+         </select>
+
+     <button type="submit">Apply</button>
+        </form>
+            <p class="subtitle">
+                Showing the first 100 records from the dataset.
+            </p>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search student records..."
+            >
+
+            <div class="table-container">
+
+                <table id="studentTable">
+
+                    <thead>
+                        <tr>
+                            {% for column in columns %}
+                                <th>{{ column }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for student in preview %}
+                            <tr>
+                                {% for column in columns %}
+                                    <td>{{ student[column] }}</td>
+                                {% endfor %}
+                            </tr>
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+<section id="analysis">
+
+    <h2>Statistical Analysis</h2>
+    <p class="subtitle">
+        Statistical summary of the numerical student data.
+    </p>
+
+    <h3>Statistical Summary</h3>
+
+    <div class="table-container">
+        <table id="statisticsTable">
+            <thead>
+                <tr>
+                    <th>Variable</th>
+                    <th>Mean</th>
+                    <th>Std</th>
+                    <th>Min</th>
+                    <th>25%</th>
+                    <th>Median (50%)</th>
+                    <th>75%</th>
+                    <th>Max</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for column, values in statistics.items() %}
+                <tr>
+                    <td>{{ column }}</td>
+                    <td>{{ values.get('mean', 0) }}</td>
+                    <td>{{ values.get('std', 0) }}</td>
+                    <td>{{ values.get('min', 0) }}</td>
+                    <td>{{ values.get('25%', 0) }}</td>
+                    <td>{{ values.get('50%', 0) }}</td>
+                    <td>{{ values.get('75%', 0) }}</td>
+                    <td>{{ values.get('max', 0) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <h3>Correlation Heatmap</h3>
+     <p class="subtitle" id="heatmapDescription">
+        Showing correlations among all numerical variables.
+    </p>
+    <p class="subtitle">
+        Visual representation of relationships between numerical variables.
+    </p>
+    <p class="subtitle">
+        X-axis and Y-axis represent numerical student variables.
+        Each cell shows the correlation between two variables.
+        Blue indicates positive correlation, while red indicates negative correlation.
+    </p>
+    <label for="heatmapFilter">Focus on a variable:</label>
+
+    <select id="heatmapFilter">
+    <option value="all">All Variables</option>
+    </select>
+
+    <div class="chart-card">
+    <canvas id="correlationHeatmap"></canvas>
+    </div>
+
+    <h3>Correlation Matrix</h3>
+
+    <p class="subtitle">
+        Values closer to 1 indicate a stronger positive relationship,
+        while values closer to -1 indicate a stronger negative relationship.
+    </p>
+
+    <div class="table-container">
+        <table id="correlationTable">
+            <thead>
+                <tr>
+                    <th>Variable</th>
+
+                    {% for column in correlation_matrix.keys() %}
+                    <th>{{ column }}</th>
+                    {% endfor %}
+
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for row, values in correlation_matrix.items() %}
+                <tr>
+                    <td>{{ row }}</td>
+
+                    {% for column in correlation_matrix.keys() %}
+                    <td>{{ values.get(column, 0) }}</td>
+                    {% endfor %}
+
+                </tr>
+                {% endfor %}
+
+            </tbody>
+        </table>
+    </div>
+
+    <h3>Generated Insights</h3>
+
+    <div class="insights-container">
+
+        {% for insight in insights %}
+        <div class="insight-card">
+            <p>{{ insight }}</p>
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <h3>Download Dataset</h3>
+
+    <p class="subtitle">
+        Download the dataset currently used by the dashboard.
+    </p>
+
+    <a href="{{ url_for('download_dataset') }}"
+       class="download-button">
+        Download CSV
+    </a>
+
+</section>
+
+        <!-- FOOTER -->
+        <footer class="cosalus-footer">
+
+    <div class="footer-content">
+
+        <div class="footer-brand">
+            <h2>COSALUS</h2>
+            <p>Student Analytics Portal</p>
+        </div>
+
+        <div class="footer-info">
+            <p>
+                A Student Performance and Habits Analysis Project
+            </p>
+
+            <p>
+                Developed for academic and educational purposes.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 COSALUS | All Rights Reserved</p>
+    </div>
+
+    </footer>
+
+    </main>
+
+</div>
+
+<!-- DATA PASSED FROM PYTHON TO JAVASCRIPT -->
+<script>
+const majorLabels = {{ major_cgpa.keys() | list | tojson }};
+const majorValues = {{ major_cgpa.values() | list | tojson }};
+
+const countLabels = {{ major_counts.keys() | list | tojson }};
+const countValues = {{ major_counts.values() | list | tojson }};
+
+const scatterData = {{ scatter_data | tojson }};
+const correlationData = {{ correlation_matrix | tojson }};
+</script>
+
+
+<button id="backToTop" title="Back to Top">
+    ↑ Back to Top
+</button>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
