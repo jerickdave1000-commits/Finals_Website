@@ -1,7 +1,5 @@
 
-// =====================================
-// 1. AVERAGE CGPA BY MAJOR
-// =====================================
+/* average cgpa */
 
 const majorCanvas = document.getElementById("majorChart");
 
@@ -36,9 +34,7 @@ new Chart(majorCanvas, {
 });
 
 
-// =====================================
-// 2. STUDENT COUNT BY MAJOR
-// =====================================
+/* student count by major */
 
 const countCanvas = document.getElementById("countChart");
 
@@ -70,9 +66,7 @@ new Chart(countCanvas, {
 });
 
 
-// =====================================
-// 3. STUDY HOURS VS FINAL CGPA
-// =====================================
+/* study hours vs cgpa */
 
 const scatterCanvas = document.getElementById("scatterChart");
 
@@ -110,9 +104,7 @@ new Chart(scatterCanvas, {
 });
 
 
-// =====================================
-// 4. STUDENT TABLE SEARCH
-// =====================================
+/* student search */
 
 const searchInput = document.getElementById("searchInput");
 const studentTable = document.getElementById("studentTable");
@@ -140,7 +132,7 @@ searchInput.addEventListener("input", function () {
 
 
 
-/* DAY 3: FILTERABLE CORRELATION HEATMAP */
+/* filterable heatmap */
 
 const heatmapCanvas = document.getElementById("correlationHeatmap");
 const heatmapFilter = document.getElementById("heatmapFilter");
@@ -151,7 +143,7 @@ if (heatmapCanvas && heatmapFilter) {
 
     console.log("Correlation variables:", variables);
 
-    // Populate dropdown
+    // populate dropdown
     variables.forEach(variable => {
         const option = document.createElement("option");
         option.value = variable;
@@ -293,7 +285,7 @@ if (heatmapCanvas && heatmapFilter) {
     });
 }
 
-/* BACK TO TOP BUTTON */
+/* back to top */
 
 document.addEventListener("DOMContentLoaded", function() {
 
@@ -323,7 +315,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
 
 
-/* COSALUS: ACTIVE NAVIGATION INDICATOR */
+/* indicator */
 
 document.addEventListener("DOMContentLoaded", function () {
 

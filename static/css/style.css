@@ -1,7 +1,4 @@
 
-/* =====================================
-   GENERAL SETTINGS
-===================================== */
 
 * {
     margin: 0;
@@ -20,9 +17,7 @@ body {
     min-height: 100vh;
 }
 
-/* =====================================
-   SIDEBAR
-===================================== */
+
 
 .sidebar {
     width: 240px;
@@ -54,9 +49,7 @@ body {
     background: #334477;
 }
 
-/* =====================================
-   MAIN CONTENT
-===================================== */
+/* main content */
 
 .main-content {
     flex: 1;
@@ -82,9 +75,7 @@ h2 {
     margin-bottom: 22px;
 }
 
-/* =====================================
-   STATISTICS CARDS
-===================================== */
+/* cards */
 
 .cards {
     display: grid;
@@ -111,9 +102,7 @@ h2 {
     color: #1d4ed8;
 }
 
-/* =====================================
-   CHARTS
-===================================== */
+/* charts */
 
 .chart-grid {
     display: grid;
@@ -141,9 +130,7 @@ h2 {
     grid-column: 1 / -1;
 }
 
-/* =====================================
-   SEARCH BAR
-===================================== */
+/* search bar */
 
 #searchInput {
     width: 100%;
@@ -154,9 +141,7 @@ h2 {
     font-size: 14px;
 }
 
-/* =====================================
-   STUDENT TABLE
-===================================== */
+/* student table */
 
 .table-container {
     background: white;
@@ -186,9 +171,7 @@ tbody tr:hover {
     background: #f1f5f9;
 }
 
-/* =====================================
-   FOOTER
-===================================== */
+/* footer */
 
 footer {
     text-align: center;
@@ -197,9 +180,7 @@ footer {
     font-size: 13px;
 }
 
-/* =====================================
-   RESPONSIVE DESIGN
-===================================== */
+/* responsive design */
 
 @media (max-width: 850px) {
 
@@ -306,7 +287,7 @@ footer {
 }
 
 
-/* CORRELATION HEATMAP */
+/* heatmap */
 
 #correlationHeatmap {
     width: 100%;
@@ -320,7 +301,7 @@ footer {
 }
 
 
-/* DAY 3: ADDITIONAL CONTROLS */
+
 
 #heatmapFilter {
     padding: 10px 14px;
@@ -374,11 +355,6 @@ footer {
     font-weight: bold;
 }
 
-
-/* =================================
-   COSALUS - ACADEMIC DASHBOARD
-================================= */
-
 :root {
     --navy: #172B4D;
     --blue: #3975B9;
@@ -390,7 +366,7 @@ footer {
     --border: #DCE3ED;
 }
 
-/* GENERAL */
+/* general */
 
 * {
     box-sizing: border-box;
@@ -404,7 +380,7 @@ body {
     line-height: 1.6;
 }
 
-/* HEADER */
+/* header */
 
 .cosalus-header {
     background: var(--white);
@@ -453,7 +429,7 @@ body {
     margin: 0;
 }
 
-/* TOP NAVIGATION */
+/* top navigation bar */
 
 .top-navigation {
     display: flex;
@@ -476,7 +452,7 @@ body {
     color: var(--blue);
 }
 
-/* MAIN CONTENT */
+/* main content */
 
 main {
     width: 90%;
@@ -506,7 +482,7 @@ h3 {
     font-size: 18px;
 }
 
-/* CARDS */
+/* cards */
 
 .card,
 .summary-card,
@@ -517,7 +493,7 @@ h3 {
     padding: 20px;
 }
 
-/* CHARTS */
+/* charts */
 
 .chart-card {
     background: #FFFFFF;
@@ -529,7 +505,7 @@ h3 {
     position: relative;
 }
 
-/* TABLE */
+/* table */
 
 table {
     width: 100%;
@@ -555,7 +531,7 @@ tbody tr:hover {
     background: var(--blue-light);
 }
 
-/* INPUTS AND BUTTONS */
+/* buttons inputs */
 
 input,
 select {
@@ -583,7 +559,7 @@ button:hover,
     background: var(--blue);
 }
 
-/* RESPONSIVE DESIGN */
+/* responsive design */
 
 @media (max-width: 768px) {
     .cosalus-header {
@@ -684,7 +660,7 @@ main {
     margin: 30px auto;
 }
 
-/* Mobile layout */
+/* layout */
 @media (max-width: 768px) {
     .cosalus-header {
         flex-direction: column !important;
@@ -699,7 +675,7 @@ main {
 
 
 
-/* COSALUS LAYOUT CORRECTION */
+/* layout */
 
 .dashboard {
     display: block !important;
@@ -707,7 +683,7 @@ main {
     min-height: 100vh;
 }
 
-/* TOP HEADER */
+/* header */
 
 .cosalus-header {
     position: sticky;
@@ -726,7 +702,6 @@ main {
     z-index: 9999;
 }
 
-/* BRAND */
 
 .brand {
     display: flex;
@@ -746,7 +721,7 @@ main {
     font-size: 10px;
 }
 
-/* NAVIGATION */
+/* navigation */
 
 .top-navigation {
     display: flex;
@@ -770,7 +745,7 @@ main {
     color: #3975B9;
 }
 
-/* MAIN DASHBOARD */
+/* dashboard */
 
 .main-content {
     display: block;
@@ -780,7 +755,6 @@ main {
     box-sizing: border-box;
 }
 
-/* MOBILE */
 
 @media (max-width: 768px) {
     .cosalus-header {
@@ -795,9 +769,7 @@ main {
 }
 
 
-/* =================================
-   COSALUS WELCOME SECTION
-================================= */
+/* welcome section */
 
 .welcome-section {
     background: linear-gradient(
@@ -849,9 +821,7 @@ main {
     background: #EAF1F8;
 }
 
-/* =================================
-   COSALUS FOOTER
-================================= */
+/* footer */
 
 .cosalus-footer {
     background: #172B4D;
@@ -894,9 +864,7 @@ main {
     margin: 0;
 }
 
-/* =================================
-   ACTIVE NAVIGATION
-================================= */
+/* active navigation */
 
 .top-navigation .nav-link {
     position: relative;
